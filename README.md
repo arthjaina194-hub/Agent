@@ -1,5 +1,7 @@
 # ARTH AI (v0.1 MVP)
 
+> **Current project notice:** this README contains historical v0.1 notes and is not an accurate setup guide for the current project. Use [README_HINDI.md](README_HINDI.md), [FEATURE_STATUS.md](FEATURE_STATUS.md), and the current build guides instead. Do not put an Anthropic API key into the retained native launcher.
+
 पर्सनल Android AI एजेंट। "Hey Arth" बोलिए, Claude समझता है, फ़ोन के ऐप खुलते हैं।
 
 ## ⚠️ ईमानदार स्थिति
