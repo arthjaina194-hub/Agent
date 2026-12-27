@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="ARTH AI personal assistant for chat, tasks, and safe phone workflows.">
+  <title>ARTH AI</title>
+  <link rel="stylesheet" href="./app.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#dashboard" aria-label="ARTH AI dashboard">
+        <span class="brand-mark">A</span>
+        <span><strong>ARTH AI</strong><small>PERSONAL INTELLIGENCE</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="connection"><i></i><span id="connection-label">Local mode</span></span>
+        <button id="stop-all" class="button button-quiet" type="button" aria-label="Stop voice and timers">Stop all</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="view-dashboard" class="view active" aria-labelledby="welcome-title">
+        <div class="welcome panel">
+          <div>
+            <p class="eyebrow">YOUR ASSISTANT, YOUR CONTROL</p>
+            <h1 id="welcome-title">Namaste<span class="gold">.</span></h1>
+            <p class="muted">Ask Arth, organize a task, or choose a supported workflow.</p>
+            <button class="button button-primary" type="button" data-go="chat">Talk to Arth <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="orb-wrap" aria-hidden="true"><div class="orb"><span>A</span></div></div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">OVERVIEW</p><h2>Your workspace</h2></div>
+          <span id="today-label" class="muted"></span>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card panel"><span class="stat-icon">◈</span><strong id="task-count">0</strong><span>Open tasks</span></article>
+          <article class="stat-card panel"><span class="stat-icon">✦</span><strong id="memory-count">0</strong><span>Saved notes</span></article>
+          <article class="stat-card panel"><span class="stat-icon">⌁</span><strong id="activity-count">0</strong><span>Recent activities</span></article>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">QUICK START</p><h2>Try a command</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card panel" type="button" data-example="Open YouTube"><span>▶</span><strong>Open a website</strong><small>Try “Open YouTube”</small></button>
+          <button class="quick-card panel" type="button" data-example="Search YouTube for Hindi songs"><span>⌕</span><strong>Search the web</strong><small>Try “Search YouTube for…”</small></button>
+          <button class="quick-card panel" type="button" data-example="Add task: review my project"><span>✓</span><strong>Add a task</strong><small>Keep it saved on this device</small></button>
+          <button class="quick-card panel" type="button" data-go="trading"><span>◉</span><strong>Risk calculator</strong><small>Manual inputs only, no live prices</small></button>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">LATEST</p><h2>Recent activity</h2></div><button class="text-button" type="button" data-go="activity">View all</button></div>
+        <div id="dashboard-activity" class="panel activity-preview"></div>
+      </section>
+
+      <section id="view-chat" class="view" aria-labelledby="chat-title">
+        <div class="section-heading"><div><p class="eyebrow">ARTH AI CORE</p><h1 id="chat-title">Chat with Arth</h1></div><span class="pill">Hindi · English · Hinglish</span></div>
+        <div class="chat-layout panel">
+          <div id="chat-messages" class="chat-messages" aria-live="polite">
+            <article class="message arth"><span class="avatar">A</span><div><strong>Arth</strong><p>Namaste! Main yahin hoon. Type ya mic se command dein. Calls aur messages hamesha aapke confirmation ke baad hi open honge.</p></div></article>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <button id="voice-button" class="icon-button" type="button" aria-label="Start voice input" title="Voice input">🎙</button>
+            <label class="sr-only" for="chat-input">Message Arth</label>
+            <input id="chat-input" autocomplete="off" placeholder="Message Arth… / Arth ko bataiye…" maxlength="2000">
+            <button class="button button-primary send-button" type="submit">Send <span aria-hidden="true">↑</span></button>
+          </form>
+          <p id="voice-status" class="voice-status" aria-live="polite">Voice input depends on browser speech support. Chatting with Claude needs a configured backend.</p>
+        </div>
+      </section>
+
+      <section id="view-tasks" class="view" aria-labelledby="tasks-title">
+        <div class="section-heading"><div><p class="eyebrow">STAY ON TRACK</p><h1 id="tasks-title">Tasks & notes</h1></div></div>
+        <form id="task-form" class="panel task-form">
+          <label for="task-input">Add a task</label>
+          <div class="inline-form"><input id="task-input" maxlength="240" placeholder="What would you like to remember?"><button class="button button-primary" type="submit">Add task</button></div>
+          <small class="muted">Saved locally on this device. These are not system alarms or notifications.</small>
+        </form>
+        <div id="task-list" class="item-list"></div>
+        <div class="section-heading"><div><p class="eyebrow">PRIVATE BY DEFAULT</p><h2>Saved notes</h2></div></div>
+        <div id="note-list" class="item-list"></div>
+      </section>
+
+      <section id="view-agents" class="view" aria-labelledby="agents-title">
+        <div class="section-heading"><div><p class="eyebrow">ONE CORE · CLEAR CAPABILITIES</p><h1 id="agents-title">Agent modules</h1></div></div>
+        <p class="muted section-intro">The list shows real capability status. Planned modules are not presented as working features.</p>
+        <div id="agent-list" class="agent-grid"></div>
+      </section>
+
+      <section id="view-trading" class="view" aria-labelledby="trading-title">
+        <div class="section-heading"><div><p class="eyebrow">EDUCATIONAL TOOL</p><h1 id="trading-title">Risk calculator</h1></div><span class="pill pill-warning">No live market data</span></div>
+        <div class="trading-grid">
+          <form id="risk-form" class="panel form-panel">
+            <h2>Position size estimate</h2>
+            <p class="muted">Enter the pip/tick value for your instrument and account currency. Arth does not fetch prices or place trades.</p>
+            <label for="balance">Account balance</label><input id="balance" type="number" min="0" step="any" value="1000" required>
+            <label for="risk-percent">Risk per trade (%)</label><input id="risk-percent" type="number" min="0.01" max="100" step="any" value="1" required>
+            <label for="stop-distance">Stop distance (pips / ticks)</label><input id="stop-distance" type="number" min="0.01" step="any" value="20" required>
+            <label for="tick-value">Value per pip / tick per lot (account currency)</label><input id="tick-value" type="number" min="0.000001" step="any" value="10" required>
+            <button class="button button-primary" type="submit">Calculate estimate</button>
+            <output id="risk-result" class="risk-result" aria-live="polite">Enter your instrument-specific value to calculate.</output>
+          </form>
+          <article class="panel form-panel">
+            <h2>Trading module status</h2>
+            <p><span class="status status-partial">PARTIALLY WORKING</span></p>
+            <p class="muted">The calculator uses only your inputs. Live XAUUSD, forex, BTC/crypto prices, news, calendar, support/resistance, BOS/CHOCH, liquidity, order blocks, FVG, backtesting, and paper trading are not connected in this build.</p>
+            <p class="muted">No real-money execution is included. This is not financial advice; verify the calculation with your broker’s contract specifications.</p>
+            <label for="journal-instrument">Journal instrument (optional)</label><input id="journal-instrument" maxlength="24" placeholder="XAUUSD, EURUSD, BTC…">
+            <label for="journal-entry">Journal note</label><input id="journal-entry" maxlength="500" placeholder="Plan, result, lesson…">
+            <button id="save-journal" class="button button-quiet" type="button">Save journal entry</button>
+            <div id="journal-list" class="item-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-activity" class="view" aria-labelledby="activity-title">
+        <div class="section-heading"><div><p class="eyebrow">ON THIS DEVICE</p><h1 id="activity-title">Activity history</h1></div><button id="clear-activity" class="button button-quiet" type="button">Clear history</button></div>
+        <div id="activity-list" class="item-list"></div>
+      </section>
+
+      <section id="view-settings" class="view" aria-labelledby="settings-title">
+        <div class="section-heading"><div><p class="eyebrow">YOUR DATA · YOUR CHOICE</p><h1 id="settings-title">Settings</h1></div></div>
+        <div class="settings-grid">
+          <form id="backend-form" class="panel form-panel">
+            <h2>AI backend</h2>
+            <p class="muted">Keep your Claude API key on your backend server. Enter only your backend URL and its access token here. These settings are stored in this browser.</p>
+            <label for="backend-url">Backend chat URL</label><input id="backend-url" type="text" inputmode="url" placeholder="/api/chat">
+            <label for="backend-token">Backend access token</label><input id="backend-token" type="password" autocomplete="off" placeholder="Token configured on your server">
+            <button class="button button-primary" type="submit">Save connection</button>
+            <p class="fine-print">Provider API usage may cost money. Never put ANTHROPIC_API_KEY in this page, a ZIP, or a public repository.</p>
+          </form>
+          <div class="panel form-panel">
+            <h2>Voice</h2>
+            <p class="muted">Voice input uses the browser speech recognition service when available. Voice output uses the device’s speech synthesis. Language selection follows your device/browser settings; provider answers follow the language you use.</p>
+            <label class="toggle-row"><input id="speech-output" type="checkbox"> Speak Arth’s replies aloud</label>
+            <label for="voice-language">Speech recognition language</label>
+            <select id="voice-language">
+              <option value="auto">Use device language</option>
+              <option value="hi-IN">Hindi (India)</option>
+              <option value="en-IN">English (India)</option>
+              <option value="en-US">English (United States)</option>
+            </select>
+            <p class="fine-print">This app does not continuously listen for “Hey Arth”. Tap the mic when you want to speak. Language detection applies after speech becomes text.</p>
+          </div>
+          <div class="panel form-panel">
+            <h2>Memory controls</h2>
+            <p class="muted">Tasks, notes and activity are kept in local browser storage. Nothing is silently used to train a model.</p>
+            <div class="button-row"><button id="export-memory" class="button button-quiet" type="button">Export my data</button><button id="delete-memory" class="button button-danger" type="button">Delete local data</button></div>
+          </div>
+          <div class="panel form-panel">
+            <h2>Platform boundaries</h2>
+            <p class="muted">Web/PWA cannot inspect installed apps, read notifications, access arbitrary files, or run reliable background timers. Use the Android app for supported native intents. Permissions remain under Android control.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" type="button" data-view="dashboard"><span>⌂</span>Home</button>
+      <button class="nav-item" type="button" data-view="chat"><span>✦</span>Chat</button>
+      <button class="nav-item" type="button" data-view="tasks"><span>✓</span>Tasks</button>
+      <button class="nav-item" type="button" data-view="agents"><span>◈</span>Agents</button>
+      <button class="nav-item" type="button" data-view="settings"><span>⚙</span>Settings</button>
+    </nav>
+  </div>
+  <div id="confirm-dialog" class="dialog-backdrop" hidden>
+    <section class="confirm-card panel" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <p class="eyebrow">ACTION NEEDS YOUR REVIEW</p><h2 id="confirm-title">Confirm action</h2>
+      <p id="confirm-message" class="muted"></p>
+      <div class="button-row"><button id="confirm-cancel" class="button button-quiet" type="button">Cancel</button><button id="confirm-continue" class="button button-primary" type="button">Continue</button></div>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

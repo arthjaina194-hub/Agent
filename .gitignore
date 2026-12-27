@@ -1,0 +1,11 @@
+.gradle/
+.idea/
+local.properties
+build/
+app/build/
+dist/
+backend/.env
+ArthAI_Web.zip
+ArthAI_PWA.zip
+ArthAI_Android.zip
+*.iml

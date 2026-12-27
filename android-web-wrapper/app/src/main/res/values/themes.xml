@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.ArthAi" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:colorAccent">#DFAD62</item>
+        <item name="android:navigationBarColor">#11100F</item>
+        <item name="android:statusBarColor">#11100F</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

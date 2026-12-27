@@ -1,0 +1,19 @@
+{
+  "name": "ARTH AI",
+  "short_name": "ARTH AI",
+  "description": "Trading journal, quick notes and AI chat.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11100f",
+  "theme_color": "#11100f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
